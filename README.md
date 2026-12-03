@@ -26,4 +26,4 @@ API и сеть: Postman, Bruno, Charles Proxy.
 
 Резюме
 
-Посмотреть резюме (PDF)
+[Посмотреть резюме (PDF)](./resume.pdf)
