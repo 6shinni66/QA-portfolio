@@ -56,16 +56,16 @@
 ## Предусловия
 
 -   Существует три активные учетные записи с соответствующими ролями `USER`, `ADMIN` и `DEV`.
--   Открыта страница `/login/` в авторизованном состоянии.
+-   Открыт веб-сайт в авторизованном состоянии.
 -   Пользователь авторизован под одной из учетных записей.
 
 ## Тестовые данные
 
-| Роль | Email | Пароль |
+| Роль | Email |
 |---|---|---|
-| USER | `user@example.test` | `secret_local` |
-| DEV | `dev@example.test` | `secret_local` |
-| ADMIN | `admin@example.test` | `secret_local` |
+| USER | `user@example.test` |
+| DEV | `dev@example.test` | 
+| ADMIN | `admin@example.test` |
 
 
 ## Шаги выполнения
