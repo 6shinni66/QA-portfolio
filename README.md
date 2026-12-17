@@ -1,29 +1,38 @@
-Привет! Я начинающий QA Engineer 👋
+# 🧪 QA Portfolio | Марина Голик
 
-Изучала ручное и API-тестирование под руководством действующего QA-инженера. Выполняла практические задания и работала над учебным проектом по тестированию REST API.
-Умею составлять тест-кейсы, чек-листы и баг-репорты, применять техники тест-дизайна и проверять пользовательские сценарии.
-Работала с Postman: создавала коллекции запросов, настраивала переменные окружения и проверяла разные сценарии. Также использовала Swagger, DBeaver, SQL, Jira и Chrome DevTools.
-Использую AI-инструменты для работы и обучения, умею формулировать запросы и проверять полученные ответы.
-Интересуюсь автоматизацией тестирования, тестированием безопасности и нагрузочным тестированием. В дальнейшем хотела бы попробовать себя в этих направлениях.
+![Postman](https://img.shields.io/badge/Postman-FF6C37?style=flat-square&logo=postman&logoColor=white)
+![Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=flat-square&logo=swagger&logoColor=black)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Jira](https://img.shields.io/badge/Jira-0052CC?style=flat-square&logo=jira&logoColor=white)
+![Chrome DevTools](https://img.shields.io/badge/Chrome_DevTools-4285F4?style=flat-square&logo=googlechrome&logoColor=white)
 
-Навыки
+> [!NOTE]
+> Привет! Я начинающий QA Engineer 👋  
+> Здесь собраны мои практические работы по ручному и API-тестированию: тест-кейсы, чек-листы и баг-репорты. Все проверки выполнялись на учебном веб-проекте с использованием Postman, Swagger UI, PostgreSQL (DBeaver), Jira и Chrome DevTools.
 
-Тестирование
-Виды тестирования: функциональное, нефункциональное, регрессионное, smoke, sanity.
-Тест-дизайн: эквивалентное разбиение, граничные значения, таблицы принятия решений, попарное тестирование, диаграммы переходов состояний.
-Тестовая документация: тест-кейсы, чек-листы, баг-репорты.
-API-тестирование: HTTP, REST API, SOAP, методы, заголовки, параметры, тело запроса, статус-коды, JSON, авторизация, негативные сценарии.
-Ручное тестирование веб- и мобильных приложений.
-Безопасность: базовые знания XSS и SQL-инъекций.
+---
 
-Инструменты и технологии
-Баг-трекеры и тест-менеджмент: Jira, TestRail, Redmine.
-API и сеть: Postman, Bruno, Charles Proxy.
-Базы данных: DBeaver, SQL (SELECT, WHERE, JOIN, GROUP BY).
-Нагрузочное тестирование: Apache JMeter.
-Безопасность: OWASP ZAP.
-Прочее: Chrome DevTools, BrowserStack, Git, GitHub, базовые принципы CI/CD.
+## 📂 Содержание портфолио
 
-Резюме
+### 💻 Ручное тестирование (`01-manual-testing`)
+- [Тест-кейсы: авторизация и сессия в веб-приложении](./01-manual-testing/test-cases-web-authentication-and-session.md)
+- [Чек-лист: негативные проверки формы входа](./01-manual-testing/checklist-web-login-negative.md)
 
-[Посмотреть резюме (PDF)](./resume.pdf)
+### 🔌 Тестирование API (`02-api-testing`)
+- [Тест-кейсы: API-авторизация, сессия и CSRF-защита](./02-api-testing/test-cases-api-authentication-and-session.md)
+- [Чек-лист: валидация авторизации и разграничение доступа по ролям](./02-api-testing/checklist-api-auth-and-access.md)
+- [Тест-кейсы: создание текстовой страницы (`POST /api/admin/pages`) и проверка БД](./02-api-testing/test-cases-api-admin-pages-create.md)
+- [Чек-лист: валидация полей, структура тела, права доступа и методы (`POST /api/admin/pages`)](./02-api-testing/checklist-api-admin-pages-create.md)
+- [Баг-репорты по эндпоинту `/api/admin/pages`](./02-api-testing/bug-reports-api-admin-pages.md)
+
+### 🚧 В процессе пополнения
+- [SQL и проверка данных в БД](./03-sql/README.md)
+- [Chrome DevTools](./05-devtools/README.md)
+- [Нагрузочное тестирование](./04-performance-testing/README.md)
+
+---
+
+## 📬 Резюме и контакты
+
+[![Резюме PDF](https://img.shields.io/badge/Резюме_PDF-6C5CE7?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](./resume.pdf)
+[![Telegram](https://img.shields.io/badge/Telegram-@Shinni66-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Shinni66)
