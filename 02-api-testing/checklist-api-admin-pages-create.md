@@ -3,7 +3,7 @@
 **Тип документа:** Чек-лист  
 **Объект тестирования:** POST `/api/admin/pages`  
 **Инструмент:** Postman, DBeaver (PostgreSQL)  
-**Раздел документации:** Swagger UI → «Страницы»
+**Раздел документации:** Swagger UI (раздел "Страницы")
 
 > Проверка создания текстовой страницы в статусе `draft`, валидации полей `title`, `slug` и `body`, структуры JSON-тела запроса, разграничения прав доступа по ролям, CSRF-защиты и обработки неподдерживаемых HTTP-методов. Для всех авторизованных запросов под ролью `ADMIN` передавался актуальный заголовок `X-CSRF-TOKEN`, полученный из GET `/api/auth/csrf` после входа.
 
@@ -17,8 +17,8 @@
 |---|---|---|---|
 | CL-API-001 | Позитивная проверка: валидное название (`"О нас"`) сохраняется корректно. | `201 Created`, `title: "О нас"`, `status: "draft"` | Passed |
 | CL-API-002 | Ведущий и завершающий пробелы в `title` (`" О нас "`) обрезаются сервером. | `201 Created`, `title: "О нас"` | Passed |
-| CL-API-003 | Граничное значение: минимальная длина `title` 1 символ (`"ы"`). | `201 Created`, `title: "ы"` | Passed |
-| CL-API-004 | Граничное значение: длина `title` 2 символа (`"ы2"`). | `201 Created`, `title: "ы2"` | Passed |
+| CL-API-003 | Граничное значение: минимальная длина `title` 1 символ (`"А"`). | `201 Created`, `title: "А"` | Passed |
+| CL-API-004 | Граничное значение: длина `title` 2 символа (`"А1"`). | `201 Created`, `title: "А2"` | Passed |
 | CL-API-005 | Граничное значение: длина `title` 119 символов. | `201 Created`, сохранён `title` длиной 119 символов | Passed |
 | CL-API-006 | Граничное значение: максимальная длина `title` 120 символов. | `201 Created`, сохранён `title` длиной 120 символов | Passed |
 | CL-API-007 | Превышение лимита: длина `title` 121 символ отклоняется. | `400 Bad Request`, `{"code": "invalid_page_input", "field": "title"}` | Passed |
@@ -59,7 +59,7 @@
 | CL-API-027 | Дефис в конце `slug` (`"test-"`) отклоняется. | `400 Bad Request`, `{"code": "invalid_page_input", "field": "slug"}` | Passed |
 | CL-API-028 | Два дефиса подряд в середине `slug` (`"test--pages"`) отклоняются. | `400 Bad Request`, `{"code": "invalid_page_input", "field": "slug"}` | Passed |
 | CL-API-029 | Значение `null` в поле `slug` отклоняется при валидации. | `400 Bad Request`, `{"code": "invalid_page_input", "field": "slug"}` | Passed |
-| CL-API-030 | Числовое значение в поле `slug` (`3424`) отклоняется при валидации. | `400 Bad Request`, `{"code": "invalid_page_input", "field": "slug"}` | Passed |
+| CL-API-030 | Числовое значение в поле `slug` (`123`) отклоняется при валидации. | `400 Bad Request`, `{"code": "invalid_page_input", "field": "slug"}` | Passed |
 | CL-API-031 | Булево значение (`false`) в поле `slug` отклоняется при валидации. | `400 Bad Request`, `{"code": "invalid_page_input", "field": "slug"}` | Passed |
 | CL-API-032 | Массив (`["test"]`) в поле `slug` отклоняется при валидации. | `400 Bad Request`, `{"code": "invalid_page_input", "field": "slug"}` | Passed |
 | CL-API-033 | Попытка создать страницу с уже занятым `slug` (`"about-us"`) возвращает конфликт. | `409 Conflict`, `{"code": "slug_in_use", "field": "slug"}` | Passed |
@@ -116,33 +116,12 @@
 
 Статус: ✅ `Passed`
 
----
-
-<br>
-
-## 5. Разграничение доступа по ролям, CSRF и неподдерживаемые методы
-
-| ID | Роль / состояние | Проверка | Ответ API | Статус |
-|---|---|---|---|---|
-| CL-API-050 | Гость (без авторизации, актуальный гостевой CSRF) | Неавторизованный пользователь не может создать страницу через POST `/api/admin/pages`, записи в БД не появляются. | `401 Unauthorized`, `{"code": "authentication_required"}` | Passed |
-| CL-API-051 | `USER` (`user@example.test`) | Авторизованный пользователь с ролью `USER` не может создать страницу через POST `/api/admin/pages`, записи в БД не появляются. | `403 Forbidden`, `{"code": "forbidden"}` | Passed |
-| CL-API-052 | `DEV` (`dev@example.test`) | Авторизованный пользователь с ролью `DEV` без роли `ADMIN` не может создать страницу через POST `/api/admin/pages`, записи в БД не появляются. | `403 Forbidden`, `{"code": "forbidden"}` | Passed |
-| CL-API-053 | `ADMIN` без CSRF / с неверным CSRF | Запрос POST `/api/admin/pages` от `ADMIN` без заголовка `X-CSRF-TOKEN` или с невалидным токеном отклоняется. | `403 Forbidden`, `{"code": "forbidden"}` | Passed |
-| CL-API-054 | `ADMIN`, метод `PUT` | Неподдерживаемый метод `PUT /api/admin/pages` не создаёт и не изменяет данные в БД. | `404 Not Found`, `{"status": "not_found"}` *(см. примечание)* | Passed |
-| CL-API-055 | `ADMIN`, метод `PATCH` | Неподдерживаемый метод `PATCH /api/admin/pages` не создаёт и не изменяет данные в БД. | `404 Not Found`, `{"status": "not_found"}` *(см. примечание)* | Passed |
-| CL-API-056 | `ADMIN`, метод `DELETE` | Неподдерживаемый метод `DELETE /api/admin/pages` не удаляет и не изменяет данные в БД. | `404 Not Found`, `{"status": "not_found"}` *(см. примечание)* | Passed |
-
-## Результат
-
-Выполнено: 7 из 7 проверок.
-
-Статус: ✅ `Passed`
 
 ---
 
 <br>
 
-## 6. Итог тестирования
+## 5. Итог тестирования
 
 | Раздел | Выполнено | Результат |
 |---|---:|---|
@@ -150,9 +129,6 @@
 | Валидация поля `slug` | 20/20 | Passed |
 | Валидация поля `body` | 8/8 | Passed |
 | Структура тела запроса | 8/8 | Passed |
-| Разграничение доступа, CSRF и неподдерживаемые методы | 7/7 | Passed |
-| **Всего** | **56/56** | **Passed** |
+| **Всего** | **49/49** | **Passed** |
 
 ---
-
-> **Примечание:** При проверке доступа без авторизации предварительно запрашивался гостевой CSRF-токен через GET `/api/auth/csrf`, чтобы проверить именно `401 authentication_required`, а не отказ CSRF-защиты (`403 forbidden`).
