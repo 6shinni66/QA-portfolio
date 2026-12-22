@@ -8,7 +8,7 @@
 
 > [!NOTE]
 > Привет! Я начинающий QA Engineer 👋  
-> Здесь собраны мои практические работы по ручному и API-тестированию: тест-кейсы, чек-листы и баг-репорты. Все проверки выполнялись на учебном веб-проекте с использованием Postman, Swagger UI, PostgreSQL (DBeaver), Jira и Chrome DevTools.
+> Здесь собраны мои практические работы по ручному и API-тестированию: тест-кейсы, чек-листы, баг-репорты и коллекция Postman. Все проверки выполнялись на учебном веб-проекте с использованием Postman, Swagger UI, PostgreSQL (DBeaver), Jira и Chrome DevTools.
 
 ---
 
@@ -20,6 +20,7 @@
 
 ### 🔌 Тестирование API (`02-api-testing`)
 - [Обзор раздела API Testing](./02-api-testing/README.md)
+- [Коллекция Postman (`QA Portfolio.postman_collection.json`)](./02-api-testing/QA%20Portfolio.postman_collection.json)
 - [Тест-кейсы: API-авторизация, сессия и CSRF-защита](./02-api-testing/test-cases-api-authentication-and-session.md)
 - [Чек-лист: валидация авторизации и разграничение доступа по ролям](./02-api-testing/checklist-api-auth-and-access.md)
 - [Тест-кейсы: создание текстовой страницы (`POST /api/admin/pages`) и проверка БД](./02-api-testing/test-cases-api-admin-pages-create.md)
