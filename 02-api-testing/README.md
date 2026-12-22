@@ -43,7 +43,7 @@
 
 | Группа эндпоинтов | Основные проверки |
 |---|---|
-| `GET /api/auth/csrf`<br>`POST /api/auth/login`<br>`POST /api/auth/logout`<br>`GET /api/auth/me`<br>`GET /api/admin/access` | Вход и выход через API, сохранение сессионной cookie, CSRF-защита, валидация `email` и `password`, разграничение доступа по ролям (`USER`, `DEV`, `ADMIN`, гость). |
+| `GET /api/auth/csrf`<br>`POST /api/auth/login`<br>`POST /api/auth/logout`<br>`GET /api/me`<br>`GET /api/admin/access` | Вход и выход через API, сохранение сессионной cookie, CSRF-защита, валидация `email` и `password`, разграничение доступа по ролям (`USER`, `DEV`, `ADMIN`, гость). |
 | `POST /api/admin/pages` | Создание черновика и сверка с таблицей `content_pages`, граничные значения и валидация `title`, `slug`, `body`, обрезка пробелов, переносы строк, уникальность `slug`, права доступа, CSRF и неподдерживаемые методы. |
 | `GET /api/admin/pages`<br>`PATCH /api/admin/pages/{id}` | Сортировка списка по `id` и сверка с БД, частичное обновление одного и нескольких полей, отклонение частично невалидных запросов, валидация `id` и полей, конфликт занятого `slug`, права доступа, CSRF и неподдерживаемые методы. |
 
