@@ -22,7 +22,7 @@
 - [Тест-кейсы: API-авторизация, сессия и CSRF-защита](./02-api-testing/test-cases-api-authentication-and-session.md)
 - [Чек-лист: валидация авторизации и разграничение доступа по ролям](./02-api-testing/checklist-api-auth-and-access.md)
 - [Тест-кейсы: создание текстовой страницы (`POST /api/admin/pages`) и проверка БД](./02-api-testing/test-cases-api-admin-pages-create.md)
-- [Чек-лист: валидация полей, структура тела, права доступа и методы (`POST /api/admin/pages`)](./02-api-testing/checklist-api-admin-pages-create.md)
+- [Чек-лист: валидация полей, структура тела (`POST /api/admin/pages`)](./02-api-testing/checklist-api-admin-pages-create.md)
 - [Баг-репорты по эндпоинту `/api/admin/pages`](./02-api-testing/bug-reports-api-admin-pages.md)
 
 ### 🚧 В процессе пополнения
