@@ -34,6 +34,9 @@
 ### 🐞 Найденные дефекты
 - 🐞 [Баг-репорты по расхождениям со Swagger UI и статус-кодам](./bug-reports-api-admin-pages.md) *(2 бага)*
 
+### 📮 Коллекция Postman
+- 📦 [QA Portfolio.postman_collection.json](./QA%20Portfolio.postman_collection.json) *(3 папки, 16 запросов, 134 примера)*
+
 ---
 
 ## 🔍 Что проверялось
