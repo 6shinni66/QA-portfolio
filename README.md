@@ -19,10 +19,13 @@
 - [Чек-лист: негативные проверки формы входа](./01-manual-testing/checklist-web-login-negative.md)
 
 ### 🔌 Тестирование API (`02-api-testing`)
+- [Обзор раздела API Testing](./02-api-testing/README.md)
 - [Тест-кейсы: API-авторизация, сессия и CSRF-защита](./02-api-testing/test-cases-api-authentication-and-session.md)
 - [Чек-лист: валидация авторизации и разграничение доступа по ролям](./02-api-testing/checklist-api-auth-and-access.md)
 - [Тест-кейсы: создание текстовой страницы (`POST /api/admin/pages`) и проверка БД](./02-api-testing/test-cases-api-admin-pages-create.md)
-- [Чек-лист: валидация полей, структура тела (`POST /api/admin/pages`)](./02-api-testing/checklist-api-admin-pages-create.md)
+- [Чек-лист: валидация полей и структуры тела (`POST /api/admin/pages`)](./02-api-testing/checklist-api-admin-pages-create.md)
+- [Тест-кейсы: список (`GET /api/admin/pages`) и редактирование черновиков (`PATCH /api/admin/pages/{id}`)](./02-api-testing/test-cases-api-admin-pages-list-and-edit.md)
+- [Чек-лист: валидация `id`, структуры тела, полей и неподдерживаемые методы (`PATCH /api/admin/pages/{id}`)](./02-api-testing/checklist-api-admin-pages-list-and-edit.md)
 - [Баг-репорты по эндпоинту `/api/admin/pages`](./02-api-testing/bug-reports-api-admin-pages.md)
 
 ### 🚧 В процессе пополнения
